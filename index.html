@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jap — Live Sacred Streams</title>
+  <meta name="description" content="Watch the live Gurbani Kirtan stream from Sachkhand Sri Harmandir Sahib (Golden Temple), Amritsar, and other embedded streams." />
+  <link rel="preconnect" href="https://www.youtube.com" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="site-title">Jap</h1>
+      <p class="site-tagline">Live streams &amp; embedded content</p>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="player-section">
+      <div class="player-header">
+        <h2 id="stream-title">Sri Harmandir Sahib — Live Kirtan</h2>
+        <span class="live-badge" aria-hidden="true">● LIVE</span>
+      </div>
+      <div class="player-frame">
+        <iframe
+          id="stream-player"
+          src=""
+          title="Live stream player"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+      <p class="player-note" id="stream-note">
+        If the player shows “unavailable”, the channel may be between broadcasts.
+        You can also watch directly on
+        <a id="stream-fallback" href="https://www.youtube.com/@SGPCSriAmritsar/streams" target="_blank" rel="noopener">YouTube</a>.
+      </p>
+    </section>
+
+    <section class="stream-list-section">
+      <h2>Streams</h2>
+      <ul id="stream-list" class="stream-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Streams are embedded from their official sources. Gurbani Kirtan is broadcast by
+      <a href="https://sgpc.net/live-kirtan-sri-harmandir-sahib/" target="_blank" rel="noopener">SGPC</a>,
+      Sri Amritsar.
+    </p>
+  </footer>
+
+  <script src="js/streams.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
