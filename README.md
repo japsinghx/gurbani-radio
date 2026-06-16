@@ -1,8 +1,10 @@
-# Jap — Live Sacred Streams
+# Gurbani Radio
 
-A static website that hosts embedded live streams, starting with the live
-Gurbani Kirtan broadcast from Sachkhand Sri Harmandir Sahib (Golden Temple),
-Amritsar, via SGPC's official YouTube channel.
+A static website styled as a radio console that hosts embedded live streams,
+starting with the live Gurbani Kirtan broadcast from Sachkhand Sri Harmandir
+Sahib (Golden Temple), Amritsar, via SGPC's official YouTube channel. Streams
+appear as numbered station presets, with a tuner needle marking the one
+playing.
 
 ## Running locally
 
@@ -16,7 +18,7 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Adding more streams
+## Adding more stations
 
 Edit `js/streams.js` and append an entry to the `STREAMS` array. For a
 YouTube channel's current live broadcast, use the channel-based embed URL so
@@ -31,7 +33,7 @@ Each stream gets a shareable URL like `index.html#<stream-id>`.
 
 ## Structure
 
-- `index.html` — single page with the player and stream list
+- `index.html` — single page with the radio deck and station presets
 - `js/streams.js` — stream registry (edit this to add content)
-- `js/app.js` — loads the selected stream, renders the list
+- `js/app.js` — loads the selected stream, renders presets, moves the tuner needle
 - `css/styles.css` — styling

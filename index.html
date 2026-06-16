@@ -3,25 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jap — Live Sacred Streams</title>
-  <meta name="description" content="Watch the live Gurbani Kirtan stream from Sachkhand Sri Harmandir Sahib (Golden Temple), Amritsar, and other embedded streams." />
+  <title>Gurbani Radio — Live Kirtan</title>
+  <meta name="description" content="Gurbani Radio — tune in to live Kirtan from Sachkhand Sri Harmandir Sahib (Golden Temple), Amritsar, broadcast by SGPC." />
   <link rel="preconnect" href="https://www.youtube.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <h1 class="site-title">Jap</h1>
-      <p class="site-tagline">Live streams &amp; embedded content</p>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ੴ</span>
+        <div class="brand-text">
+          <h1 class="brand-name">Gurbani Radio</h1>
+          <p class="brand-tag">Live Kirtan, around the clock</p>
+        </div>
+      </div>
+      <span class="on-air"><span class="on-air-dot" aria-hidden="true"></span>ON AIR</span>
     </div>
   </header>
 
-  <main class="content">
-    <section class="player-section">
-      <div class="player-header">
-        <h2 id="stream-title">Sri Harmandir Sahib — Live Kirtan</h2>
-        <span class="live-badge" aria-hidden="true">● LIVE</span>
+  <main class="console">
+    <section class="deck" aria-label="Radio player">
+      <div class="tuner" aria-hidden="true">
+        <div class="tuner-scale"></div>
+        <div class="tuner-needle" id="tuner-needle"></div>
       </div>
+
+      <div class="now-playing">
+        <p class="np-label">Now Playing</p>
+        <h2 class="np-title" id="stream-title">Sri Harmandir Sahib — Live Kirtan</h2>
+        <p class="np-source" id="stream-source">SGPC, Sri Amritsar</p>
+      </div>
+
       <div class="player-frame">
         <iframe
           id="stream-player"
@@ -32,16 +48,16 @@
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
       </div>
+
       <p class="player-note" id="stream-note">
-        If the player shows “unavailable”, the channel may be between broadcasts.
-        You can also watch directly on
+        Between broadcasts the player may show “unavailable”. You can also tune in directly on
         <a id="stream-fallback" href="https://www.youtube.com/@SGPCSriAmritsar/streams" target="_blank" rel="noopener">YouTube</a>.
       </p>
     </section>
 
-    <section class="stream-list-section">
-      <h2>Streams</h2>
-      <ul id="stream-list" class="stream-list"></ul>
+    <section class="stations" aria-label="Stations">
+      <h2 class="stations-heading">Stations</h2>
+      <ul id="stream-list" class="station-list"></ul>
     </section>
   </main>
 

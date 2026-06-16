@@ -17,6 +17,18 @@ const STREAMS = [
     watchUrl: "https://www.youtube.com/@SGPCSriAmritsar/streams",
     source: "SGPC, Sri Amritsar (official YouTube)",
   },
+  {
+    id: "surrey-gurdwara",
+    title: "Guru Nanak Sikh Gurdwara, Surrey — Live Kirtan",
+    // This channel runs several concurrent live streams, which breaks the
+    // channel-based live_stream embed (YouTube returns Error 153), so we
+    // embed the video ID directly. If this stream ever restarts under a new
+    // ID, grab the current one from the channel's /live page:
+    // https://www.youtube.com/channel/UC-MTDquiqVLDXzJGFowN-_A/live
+    embedUrl: "https://www.youtube.com/embed/vkuwkeUA_2c",
+    watchUrl: "https://www.youtube.com/channel/UC-MTDquiqVLDXzJGFowN-_A/streams",
+    source: "Guru Nanak Sikh Gurdwara, Surrey-Delta (official YouTube)",
+  },
   // Example of adding another stream:
   // {
   //   id: "another-stream",
