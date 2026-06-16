@@ -15,14 +15,44 @@
     return STREAMS.find((s) => s.id === slug) || STREAMS[0];
   }
 
-  function loadStream(stream) {
-    player.src = stream.embedUrl + (stream.embedUrl.includes("?") ? "&" : "?") + "autoplay=1";
+  // Bumped on every selection so a slow live-ID lookup from an earlier station
+  // can't overwrite the player after the user has switched to another.
+  let loadToken = 0;
+
+  async function loadStream(stream) {
+    const token = ++loadToken;
+
     player.title = stream.title;
     titleEl.textContent = stream.title;
     sourceEl.textContent = stream.source;
     fallbackEl.href = stream.watchUrl;
     moveNeedle(stream);
     renderList(stream);
+
+    const embedUrl = await resolveEmbedUrl(stream);
+    if (token !== loadToken) return; // a newer selection won the race
+    player.src = embedUrl + (embedUrl.includes("?") ? "&" : "?") + "autoplay=1";
+  }
+
+  // For stations with a liveChannelId, ask /api/live for the current live video
+  // ID so the embed never goes stale. Falls back to the station's static
+  // embedUrl if the lookup fails or nothing is live.
+  async function resolveEmbedUrl(stream) {
+    if (!stream.liveChannelId) return stream.embedUrl;
+    try {
+      const res = await fetch(
+        "/api/live?channel=" + encodeURIComponent(stream.liveChannelId)
+      );
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.videoId) {
+          return "https://www.youtube.com/embed/" + data.videoId;
+        }
+      }
+    } catch (_) {
+      // Network/serverless error — fall through to the static fallback.
+    }
+    return stream.embedUrl;
   }
 
   function moveNeedle(stream) {
