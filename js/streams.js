@@ -33,6 +33,42 @@ const STREAMS = [
     watchUrl: "https://www.youtube.com/channel/UC-MTDquiqVLDXzJGFowN-_A/streams",
     source: "Guru Nanak Sikh Gurdwara, Surrey-Delta (official YouTube)",
   },
+  {
+    id: "patna-sahib",
+    title: "Takht Sri Patna Sahib — Live Kirtan",
+    liveChannelId: "UC3nqw1kd4AK1q9e68YUoLDQ",
+    embedUrl:
+      "https://www.youtube.com/embed/live_stream?channel=UC3nqw1kd4AK1q9e68YUoLDQ",
+    watchUrl: "https://www.youtube.com/channel/UC3nqw1kd4AK1q9e68YUoLDQ/streams",
+    source: "Takht Sri Harimandir Ji, Patna Sahib (official YouTube)",
+  },
+  {
+    id: "hazur-sahib",
+    title: "Takht Sachkhand Sri Hazur Sahib — Live Kirtan",
+    liveChannelId: "UCuerQ47I9Y2qxr4eIopxbYw",
+    embedUrl:
+      "https://www.youtube.com/embed/live_stream?channel=UCuerQ47I9Y2qxr4eIopxbYw",
+    watchUrl: "https://www.youtube.com/channel/UCuerQ47I9Y2qxr4eIopxbYw/streams",
+    source: "Takht Sachkhand Sri Hazur Sahib, Nanded (official YouTube)",
+  },
+  {
+    id: "kesgarh-sahib",
+    title: "Takht Sri Kesgarh Sahib — Live Kirtan",
+    liveChannelId: "UCSx5035_us8h8DOp_YhQDaw",
+    embedUrl:
+      "https://www.youtube.com/embed/live_stream?channel=UCSx5035_us8h8DOp_YhQDaw",
+    watchUrl: "https://www.youtube.com/channel/UCSx5035_us8h8DOp_YhQDaw/streams",
+    source: "Takht Sri Kesgarh Sahib, Anandpur Sahib (official YouTube)",
+  },
+  {
+    id: "bangla-sahib",
+    title: "Gurdwara Bangla Sahib — Live Kirtan",
+    liveChannelId: "UCA1Jqo-WXVuMgs4WcD5f5Yw",
+    embedUrl:
+      "https://www.youtube.com/embed/live_stream?channel=UCA1Jqo-WXVuMgs4WcD5f5Yw",
+    watchUrl: "https://www.youtube.com/channel/UCA1Jqo-WXVuMgs4WcD5f5Yw/streams",
+    source: "Gurdwara Bangla Sahib, Delhi — DSGMC (official YouTube)",
+  },
   // Example of adding another stream:
   // {
   //   id: "another-stream",
